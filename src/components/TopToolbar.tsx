@@ -94,7 +94,7 @@ export function TopToolbar(props: Props) {
     <header className="topbar">
       <div className="brand-lockup">
         <div className="brand-icon"><Activity size={19} strokeWidth={2.4} /></div>
-        <div><div className="brand-name">PacketLens <span>Mobile Inspector</span></div><div className="brand-caption">NETWORK TRAFFIC WORKSPACE</div></div>
+        <div><div className="brand-name">PacketLens <span>Universal Inspector</span></div><div className="brand-caption">NETWORK TRAFFIC WORKSPACE</div></div>
       </div>
       <div className="bridge-controls">
         <div className={`connection-pill ${connected ? 'connected' : ''}`}><span className="connection-dot" />{connected ? 'Connected' : 'Bridge offline'}</div>
@@ -107,7 +107,7 @@ export function TopToolbar(props: Props) {
         <input ref={fileRef} hidden type="file" accept=".har,application/json" onChange={(event) => { const file = event.target.files?.[0]; if (file) props.onImport(file); event.currentTarget.value = '' }} />
         <button className="button icon-button" aria-label="Export HAR" title="Export HAR file" onClick={props.onExport}><Download size={15} /></button>
         <button className="button icon-button clear-button" aria-label="Clear logs" title="Clear logs" onClick={props.onClear}><Trash2 size={15} /></button>
-        <button className="button setup-button" onClick={props.onOpenSetup}><Cable size={15} />Connect Phone Setup</button>
+        <button className="button setup-button" onClick={props.onOpenSetup}><Cable size={15} />Setup steps</button>
       </div>
     </header>
   )

@@ -62,8 +62,8 @@ body, .app-shell { color: #273248; background: #f3f5f9; }
 .inspector-empty h3 { color: #303d53; }.inspector-empty p { color: #737f93; }.empty-inspector-icon { color: #7357d7; background: #f0edff; border-color: #ded5ff; }.empty-shortcut { color: #68748a; background: #f8f9fc; border-color: #e1e5ed; }.empty-shortcut span { color: #624ab7; }
 .workspace-footer { color: #748095; }.workspace-footer svg { color: #748095; }.footer-separator { color: #b6bdc9; }
 .toast { color: #176f49; background: #effaf3; border-color: #c5e8d2; }.toast-error { color: #a63f49; background: #fff1f2; border-color: #eccbd0; }
-.modal-backdrop { background: rgba(34, 43, 60, .4); }.setup-modal { border-color: #d9dee8; background: #fff; box-shadow: 0 30px 100px rgba(37, 48, 70, .2); }
-.modal-header, .setup-tabs, .modal-footer { border-color: #e3e7ee; }.modal-icon { color: #674fbc; background: #f0edff; border-color: #ddd5f6; }.modal-header h2 { color: #273248; }.modal-header p { color: #6e7a8f; }.modal-close { color: #6f7b90; }.modal-close:hover { color: #303d53; background: #f2f4f8; border-color: #dfe3eb; }
+.setup-page { border-color: #d9dee8; background: #fff; box-shadow: 0 2px 8px rgba(31, 45, 70, .035); }
+.setup-page-header, .setup-tabs { border-color: #e3e7ee; }.modal-icon { color: #674fbc; background: #f0edff; border-color: #ddd5f6; }.setup-page-header h2 { color: #273248; }.setup-page-header p { color: #6e7a8f; }
 .setup-tabs button { color: #6f7b90; }.setup-tabs button:hover { color: #35435a; }.setup-tabs button.active { color: #6149b2; }.setup-tabs button.active::after { background: #8062e5; }
 .step-number { color: #765fc1; }.step-main h3, .platform-summary h3 { color: #344158; }.step-main > p, .platform-summary p { color: #6d798d; }.step-main code, .numbered-steps code { color: #5d49a7; background: #f0eef9; border-color: #e0dced; }
 .snippet-block { border-color: #e0e4ec; background: #f7f8fb; }.snippet-block pre { color: #3e4d64; }.snippet-copy { color: #526078; background: #fff; border-color: #dfe3eb; }.snippet-copy:hover { color: #5843a6; border-color: #c9bdf2; }
@@ -72,7 +72,11 @@ body, .app-shell { color: #273248; background: #f3f5f9; }
 .numbered-steps li { color: #46536a; border-color: #e8ebf1; }.numbered-steps li > span { color: #765fc1; }.numbered-steps strong { color: #303d53; }.numbered-steps a { color: #6149b2; }
 .proxy-prerequisite { color: #624bb4; border-color: #ded5f6; background: #f5f2ff; }.proxy-prerequisite strong { color: #40336f; }.proxy-prerequisite p { color: #635c79; }.proxy-prerequisite code { color: #55429f; }
 .warning-callout { color: #936212; border-color: #efdfb8; background: #fff8e8; }.warning-callout p { color: #7e6a41; }
-.modal-footer { color: #6f7b90; }.modal-done { color: #5a43ad; border-color: #d3c9f2; background: #f0edff; }
+.app-navigation { border-color: #e1e5ed; background: rgba(255,255,255,.96); }.app-navigation a { color: #747487; }.app-navigation a:hover { color: #4c3c7e; background: #f8f6fc; }.app-navigation a.active { color: #5d44bd; border-color: #e1d8ff; background: #f0ecff; }.navigation-count { color: #6b5a9e; background: #e8e1fa; }
+.page-heading h1 { color: #202b40; }.page-heading p { color: #68748a; }
+.devices-page { border-color: #e1e5ed; background: #fff; box-shadow: 0 2px 8px rgba(31, 45, 70, .035); }.devices-overline { color: #7357d7; }.devices-heading p { color: #68748a; }
+.device-card { border-color: #e1e5ed; background: #f8f9fc; }.device-card-icon { border-color: #ded5ff; color: #7357d7; background: #f0edff; }.device-card-info h3 { color: #303d53; }.device-card-info code { color: #6e7b90; }.device-card-meta { color: #758096; }.device-card-meta strong { color: #624ab7; }.device-card-lastseen { border-color: #e6e9ef; color: #778398; }.device-card-lastseen time { color: #536078; }
+.devices-empty { border-color: #dfe3eb; background: #f8f9fc; }.devices-empty-icon { border-color: #ded5ff; color: #7357d7; background: #f0edff; }.devices-empty h3 { color: #303d53; }.devices-empty p { color: #68748a; }.devices-empty .button { color: #5a43ad; border-color: #d3c9f2; background: #f0edff; }
 .socket-error { color: #a63f49; background: #fff1f2; border-color: #eccbd0; }
 
 @media (max-width: 640px) {

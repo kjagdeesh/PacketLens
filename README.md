@@ -1,6 +1,6 @@
-# PacketLens Mobile Inspector
+# PacketLens — Universal Network Inspector
 
-PacketLens is a light-themed network traffic monitor for inspecting proxied HTTP/HTTPS requests, payloads, headers, and response timing. The request feed starts empty and fills from a live bridge or imported HAR file. It also includes generated cURL and `fetch()` snippets and an optional local Ollama debugger.
+PacketLens is a light-themed network traffic inspector for phones, tablets, desktops, and web apps. Inspect proxied HTTP/HTTPS requests, payloads, headers, and response timing in one workspace. The request feed starts empty and fills from a live bridge or imported HAR file. It also includes generated cURL and `fetch()` snippets and an optional local Ollama debugger.
 
 ## Run locally
 
@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-The request feed starts empty. Connect the local bridge to capture live traffic or import a HAR file. Open **Connect Phone Setup** for proxy instructions for Android, iOS/iPadOS, Windows, macOS, and Linux.
+The request feed starts empty. Connect the local bridge to capture live traffic or import a HAR file. Open **Setup steps** for proxy instructions for Android, iOS/iPadOS, Windows, macOS, and Linux.
 
 ## Live traffic bridge
 
