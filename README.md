@@ -1,6 +1,6 @@
 # PacketLens — Universal Network Inspector
 
-PacketLens is a light-themed network traffic inspector for phones, tablets, desktops, and web apps. Inspect proxied HTTP/HTTPS requests, payloads, headers, and response timing in one workspace. The request feed starts empty and fills from a live bridge or imported HAR file. It also includes generated cURL and `fetch()` snippets and an optional local Ollama debugger.
+PacketLens is a light-themed network traffic inspector for phones, tablets, desktops, and web apps. Inspect proxied HTTP/HTTPS requests, payloads, headers, and response timing in one workspace. The request feed starts empty and fills from a live bridge or imported HAR file. It also includes generated cURL and `fetch()` snippets.
 
 ## Run locally
 
@@ -45,10 +45,6 @@ Connect PacketLens to `ws://localhost:8765`, then configure each device's HTTP/H
 
 3. The current bridge has no separate Python package to uninstall. If you installed `websockets` only while following an older version of these instructions, you may remove it with `pip uninstall websockets`; keep it if another project uses it.
 4. On every device where you installed the mitmproxy CA, remove that CA certificate (and its profile on iOS) from the device's certificate/profile settings. Changing the proxy back to its previous setting does not remove the trusted certificate.
-
-## Local AI debugger
-
-The inspector can send the selected request context to Ollama's `/api/generate` endpoint. The defaults are `http://localhost:11434` and `qwen2.5-coder:7b`; install and run Ollama with the chosen model locally before using either debugger action.
 
 ## Checks
 

@@ -1,19 +1,17 @@
 import { useMemo, useState } from 'react'
-import { AlertCircle, Braces, Check, ChevronDown, ChevronRight, Code2, Copy, FileCode2, Fingerprint, Globe2, LoaderCircle, Search, Sparkles, Timer, WandSparkles, X } from 'lucide-react'
-import ReactMarkdown from 'react-markdown'
+import { Braces, Check, ChevronDown, ChevronRight, Code2, Copy, FileCode2, Fingerprint, Globe2, Search, Timer } from 'lucide-react'
 import type { CapturedRequest } from '../types/traffic'
 import { generateCurl, generateFetch } from '../utils/codeGenerator'
 import { getDeviceInfo } from '../utils/deviceInfo'
 
 interface Props { request: CapturedRequest | null }
-type Tab = 'Headers' | 'Request Payload' | 'Response Body' | 'cURL / Code' | 'Local AI Debugger'
+type Tab = 'Headers' | 'Request Payload' | 'Response Body' | 'cURL / Code'
 
 const tabs: Array<{ name: Tab; icon: typeof Code2 }> = [
   { name: 'Headers', icon: Fingerprint },
   { name: 'Request Payload', icon: Braces },
   { name: 'Response Body', icon: FileCode2 },
   { name: 'cURL / Code', icon: Code2 },
-  { name: 'Local AI Debugger', icon: Sparkles },
 ]
 
 function pretty(value: string) {
@@ -72,37 +70,8 @@ export function PacketInspector({ request }: Props) {
   const [headerFilter, setHeaderFilter] = useState('')
   const [rawRequest, setRawRequest] = useState(false)
   const [rawResponse, setRawResponse] = useState(false)
-  const [aiEndpoint, setAiEndpoint] = useState('http://localhost:11434')
-  const [aiModel, setAiModel] = useState('qwen2.5-coder:7b')
-  const [aiAnswer, setAiAnswer] = useState('')
-  const [aiError, setAiError] = useState('')
-  const [aiLoading, setAiLoading] = useState(false)
 
   const queryParams = useMemo(() => request ? [...new URL(request.url).searchParams] : [], [request])
-
-  async function askAi(mode: 'diagnose' | 'types') {
-    if (!request) return
-    setAiLoading(true); setAiError(''); setAiAnswer('')
-    const prompt = mode === 'diagnose'
-      ? `Analyze this mobile API request and response. Explain errors and payload semantics; suggest concrete debugging steps.\n\n${JSON.stringify({ request: { method: request.method, url: request.url, headers: request.requestHeaders, body: request.requestBody }, response: { status: request.status, headers: request.responseHeaders, body: request.responseBody } }, null, 2)}`
-      : `Generate TypeScript interfaces for the JSON payloads below. Name the interfaces clearly and explain optional fields.\n\nRequest body:\n${request.requestBody}\n\nResponse body:\n${request.responseBody}`
-    try {
-      const base = aiEndpoint.replace(/\/+$/, '')
-      const response = await fetch(`${base}/api/generate`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: aiModel, prompt, stream: false }),
-      })
-      if (!response.ok) throw new Error(`Ollama returned ${response.status} ${response.statusText}.`)
-      const data: unknown = await response.json()
-      if (!data || typeof data !== 'object' || !('response' in data) || typeof data.response !== 'string') throw new Error('Ollama response did not contain generated text.')
-      setAiAnswer(data.response)
-    } catch (error) {
-      setAiError(error instanceof Error ? error.message : 'Ollama request failed.')
-    } finally {
-      setAiLoading(false)
-    }
-  }
 
   if (!request) return <aside className="inspector-panel inspector-empty"><div className="empty-inspector-icon"><Globe2 size={22} /></div><h3>Select a request</h3><p>Choose a captured request to inspect its headers, payloads and timing details.</p><div className="empty-shortcut"><span>START</span> Connect the bridge or import a HAR file</div></aside>
 
@@ -123,7 +92,6 @@ export function PacketInspector({ request }: Props) {
       {tab === 'Request Payload' && <><div className="content-tools"><div className="toggle-segment"><button className={!rawRequest ? 'active' : ''} onClick={() => setRawRequest(false)}>Formatted</button><button className={rawRequest ? 'active' : ''} onClick={() => setRawRequest(true)}>Raw</button></div><CopyButton value={request.requestBody} label="Copy payload" /></div>{request.requestBody ? rawRequest ? <pre className="code-viewer">{request.requestBody}</pre> : <JsonCode value={requestPretty} /> : <div className="muted-empty">This request has no payload.</div>}{queryParams.length > 0 && <div className="headers-block query-block"><div className="subsection-title">Query Parameters<span>{queryParams.length} params</span></div><div className="key-value-table">{queryParams.map(([key, value], index) => <div className="key-value-row" key={`${key}-${index}`}><code>{key}</code><span>{value}</span></div>)}</div></div>}</>}
       {tab === 'Response Body' && <><div className="content-tools"><div className="toggle-segment"><button className={!rawResponse ? 'active' : ''} onClick={() => setRawResponse(false)}>Tree</button><button className={rawResponse ? 'active' : ''} onClick={() => setRawResponse(true)}>Raw</button></div><CopyButton value={request.responseBody} label="Copy response" /></div>{request.responseBody ? rawResponse ? <pre className="code-viewer">{request.responseBody}</pre> : responseJson.valid ? <JsonTree value={responseJson.parsed} /> : <div className="code-viewer">{request.responseBody}</div> : <div className="muted-empty">This response has no body.</div>}</>}
       {tab === 'cURL / Code' && <><div className="code-section"><div className="code-section-title"><span><span className="terminal-mark">$</span> cURL</span><CopyButton value={generateCurl(request)} /></div><pre className="code-viewer">{generateCurl(request)}</pre></div><div className="code-section"><div className="code-section-title"><span><Code2 size={13} /> JavaScript fetch()</span><CopyButton value={generateFetch(request)} /></div><pre className="code-viewer">{generateFetch(request)}</pre></div></>}
-      {tab === 'Local AI Debugger' && <><div className="ai-intro"><div className="ai-icon"><WandSparkles size={16} /></div><div><strong>Local AI Debugger</strong><p>Analyze privately with your local Ollama model.</p></div><span className="local-tag">LOCAL</span></div><label className="field-label">OLLAMA ENDPOINT<input className="text-field" value={aiEndpoint} onChange={(event) => setAiEndpoint(event.target.value)} /></label><label className="field-label">MODEL NAME<input className="text-field" value={aiModel} onChange={(event) => setAiModel(event.target.value)} /></label><button className="ai-action" disabled={aiLoading} onClick={() => askAi('diagnose')}>{aiLoading ? <LoaderCircle className="spin" size={14} /> : <Sparkles size={14} />}Diagnose Error &amp; Explain Payload</button><button className="ai-action secondary" disabled={aiLoading} onClick={() => askAi('types')}><Braces size={14} />Generate TypeScript Interfaces</button>{aiError && <div className="ai-error"><AlertCircle size={14} />{aiError}</div>}{aiAnswer && <div className="ai-answer"><div className="subsection-title">MODEL RESPONSE<CopyButton value={aiAnswer} /></div><div className="markdown-response"><ReactMarkdown>{aiAnswer}</ReactMarkdown></div></div>}<p className="privacy-note"><X size={12} />Request data is sent only to the configured local Ollama endpoint.</p></>}
     </div>
   </aside>
 }

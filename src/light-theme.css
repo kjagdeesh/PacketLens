@@ -54,11 +54,6 @@ body, .app-shell { color: #273248; background: #f3f5f9; }
 .copy-button { color: #59667c; background: #fff; border-color: #dfe3eb; }.copy-button:hover { color: #5640a7; border-color: #c9bdf2; }
 .code-viewer, .json-tree { color: #35445d; border-color: #e0e4ec; background: #f7f8fb; }
 .json-toggle { color: #68758a; }.json-bracket { color: #725ac3; }.json-count { color: #8590a1; }.json-children { border-color: #d9deea; }.json-key { color: #5d49a4; }.json-colon, .json-comma { color: #778398; }.json-string { color: #19754e; }.json-number { color: #9a6817; }.json-boolean { color: #27679f; }.json-object, .json-undefined { color: #6e7b90; }
-.ai-intro { border-color: #ded6f4; background: linear-gradient(110deg, #f4f1ff, #faf9fe); }.ai-icon { color: #694fbb; background: #e9e3fb; }.ai-intro strong { color: #33294f; }.ai-intro p { color: #737287; }.local-tag { color: #167849; border-color: #cbe7d5; background: #edf9f1; }
-.field-label { color: #69758a; }.text-field { color: #344158; border-color: #dfe3eb; background: #fff; }.text-field:focus { border-color: #9582d3; }
-.ai-action { color: #5540a8; border-color: #d3c9f2; background: #f0edff; }.ai-action:hover { background: #e8e2ff; }.ai-action.secondary { color: #4c5a70; border-color: #dfe3eb; background: #f8f9fc; }
-.ai-error { color: #a63f49; background: #fff1f2; border-color: #eccbd0; }.privacy-note { color: #778297; }
-.markdown-response { color: #38475f; border-color: #e0e4ec; background: #f7f8fb; }.markdown-response h1, .markdown-response h2, .markdown-response h3 { color: #29364d; }.markdown-response code { color: #5a46a7; background: #efedf8; border-color: #ded9ed; }.markdown-response pre { background: #f0f2f7; border-color: #dfe3eb; }.markdown-response blockquote { border-color: #8a76d3; color: #68748a; }
 .inspector-empty h3 { color: #303d53; }.inspector-empty p { color: #737f93; }.empty-inspector-icon { color: #7357d7; background: #f0edff; border-color: #ded5ff; }.empty-shortcut { color: #68748a; background: #f8f9fc; border-color: #e1e5ed; }.empty-shortcut span { color: #624ab7; }
 .workspace-footer { color: #748095; }.workspace-footer svg { color: #748095; }.footer-separator { color: #b6bdc9; }
 .toast { color: #176f49; background: #effaf3; border-color: #c5e8d2; }.toast-error { color: #a63f49; background: #fff1f2; border-color: #eccbd0; }
