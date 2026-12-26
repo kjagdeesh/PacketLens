@@ -11,6 +11,10 @@ npm run dev
 
 The request feed starts empty. Connect the local bridge to capture live traffic or import a HAR file. Open **Setup steps** for proxy instructions for Android, iOS/iPadOS, Windows, macOS, and Linux.
 
+## Deploy on GitHub Pages
+
+The GitHub Actions workflow builds and deploys the frontend when changes are pushed to `main`, and can also be started manually. To enable publishing, set the repository's **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The live bridge remains local and is not deployed with the static frontend.
+
 ## Live traffic bridge
 
 The project-root [`bridge.py`](./bridge.py) is the copyable and downloadable mitmproxy addon shown in the in-app setup guide. It uses Python's standard library for its WebSocket bridge, so no separate `pip` package is required. In PowerShell, copy it over any older Downloads version:
